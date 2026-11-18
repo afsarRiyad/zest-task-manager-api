@@ -1,6 +1,6 @@
-import sendEmail from "../../../services/email.services.js"
-import AppError from "../../../utils/AppError.js"
-import User from "../models/user.model.js"
+import sendEmail from "../utils/email.service.js"
+import AppError from "../utils/AppError.js"
+import User from "../models/auth.model.js"
 
 const createUser = async (req, res, next) =>{
    try {

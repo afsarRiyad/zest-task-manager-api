@@ -2,15 +2,15 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 
-import taskRoutes from "./modules/task/routes/task.routes.js";
-import authRoutes from "./modules/auth/routes/auth.routes.js";
+import taskRoutes from "./modules/routes/task.routes.js";
+import authRoutes from "./modules/routes/auth.routes.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
 import connectDB from "./config/db.js";
 
 const app = express();
 
 app.use(cors({
-    origin: process.env.FRONTEND_URL,
+    origin: "http://localhost:3000",
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));

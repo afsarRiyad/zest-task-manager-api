@@ -1,7 +1,7 @@
-import validate from "../../../middleware/validate.js";
+import validate from "../../middleware/validate.js";
 import express from 'express'
 import taskSchema, { updateTaskSchema } from "../schemas/task.schema.js";
-import { createTaskController, deleteTaskController, getAllTaskController, updateTaskController } from "../controller/task.controller.js";
+import { createTaskController, deleteTaskController, getAllTaskController, updateTaskController } from "../controllers/task.controller.js";
 
 const router = express.Router()
 

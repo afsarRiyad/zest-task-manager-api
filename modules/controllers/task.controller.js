@@ -1,4 +1,4 @@
-import AppError from "../../../utils/AppError.js";
+import AppError from "../utils/AppError.js";
 import taskModel from "../models/task.model.js";
 
 // create task 

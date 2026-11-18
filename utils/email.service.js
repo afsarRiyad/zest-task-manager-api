@@ -1,4 +1,4 @@
-import transporter from "../config/mail.js";
+import transporter from "../../config/mail.js";
 import nodemailer from "nodemailer";
 
 const sendEmail = async (data) =>{
