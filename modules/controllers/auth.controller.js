@@ -1,6 +1,7 @@
-import sendEmail from "../utils/email.service.js"
-import AppError from "../utils/AppError.js"
 import User from "../models/auth.model.js"
+import bcrypt from "bcrypt";
+import sendEmail from './../../utils/email.service.js';
+import AppError from "../../utils/AppError.js";
 
 const createUser = async (req, res, next) =>{
    try {
@@ -10,10 +11,11 @@ const createUser = async (req, res, next) =>{
      if(existingUser){
       return next(new AppError('An account with this email already exists', 400))
      }
+     const hash = bcrypt.hashSync(password, 10);
      const newUser = await User.create({
         name,
         email,
-        password,
+        password: hash,
         confirmPassword,
         terms
      })
@@ -39,7 +41,8 @@ const loginUser = async (req, res, next) => {
       if(!existingUser){
        return  next(new AppError("User not found", 404));
       }
-      if(existingUser.password !== password){
+      const passwordMatch = await bcrypt.compare(password, existingUser.password);
+      if(!passwordMatch){
          return next(new AppError("email or password is invalid", 401));
       }
       res.status(200).json({

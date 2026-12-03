@@ -25,14 +25,10 @@ const userSchema = new Schema({
        type: Boolean,
        required: true
     },
-     otpHash: {
+     otp: {
             type: String,
             select: false
         },
-    otpExpiresAt: {
-            type: Date,
-            select: false
-        }
 } ,{timestamps: true});
 
 const User = mongoose.model('User', userSchema)
