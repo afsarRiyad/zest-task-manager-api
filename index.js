@@ -17,8 +17,6 @@ app.use(cors({
 
 app.use(express.json());
 
-console.log("Allowed frontend:", process.env.FRONTEND_URL);
-
 app.use("/api", taskRoutes);
 app.use("/api", authRoutes);
 
