@@ -6,11 +6,16 @@ import taskModel from "../models/task.model.js";
 const createTaskController = async (req, res, next)=>{
   try {
      const {date, time, ...rest} = req.body
+     const imageFile = req.file
+     const imagePath = imageFile ? imageFile.path : null;
+
      const newTask = await taskModel.create({
          ...rest,
+         image: imagePath,
          scheduledAt: new Date(`${date}T${time}:00+06:00`)
       })
-  
+
+     
       res.status(201).json({
       success: true,
       message: "Task created successfully.",

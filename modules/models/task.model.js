@@ -17,6 +17,9 @@ const taskSchema = new mongoose.Schema({
         enum:[ "high", "medium", "low"],
         default:"medium"
     },
+     image:{
+        type:String,
+     },
    scheduledAt:{
         type:Date,
         required:true

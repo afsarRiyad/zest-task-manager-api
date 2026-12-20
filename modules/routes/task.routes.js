@@ -3,11 +3,12 @@ import express from 'express'
 import taskSchema, { updateTaskSchema } from "../schemas/task.schema.js";
 import { createTaskController, deleteTaskController, getAllTaskController, updateTaskController } from "../controllers/task.controller.js";
 import adminMiddleware from "../../middleware/adminMiddleware.js";
+import upload from "../../config/multer.js";
 
 const router = express.Router()
 
 // create task route 
-router.post('/create/task', validate(taskSchema),adminMiddleware, createTaskController)
+router.post('/create/task',adminMiddleware, upload.single('image'), validate(taskSchema), createTaskController)
 
 // get all task route 
 router.get('/all-task', getAllTaskController )

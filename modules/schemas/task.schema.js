@@ -28,7 +28,8 @@ const taskSchema = z.object({
   time: z.iso.time({
         error: 'Please select a valid time.'
     }),
-    isCompleted: z.boolean().default(false)
+    isCompleted: z.boolean().default(false),
+   image: z.string().optional()
 });
 
 export const updateTaskSchema = taskSchema.partial();

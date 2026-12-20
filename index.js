@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import path from 'path';
 
 import taskRoutes from "./modules/routes/task.routes.js";
 import authRoutes from "./modules/routes/auth.routes.js";
@@ -8,6 +9,7 @@ import errorMiddleware from "./middleware/errorMiddleware.js";
 import connectDB from "./config/db.js";
 
 const app = express();
+app.use("/uploads", express.static(path.resolve("uploads/")));
 
 app.use(cors({
     origin: [process.env.FRONTEND_URL, "http://localhost:3000"],
