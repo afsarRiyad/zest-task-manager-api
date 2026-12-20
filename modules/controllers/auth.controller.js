@@ -24,17 +24,20 @@ const createUser = async (req, res, next) =>{
         password: hash,
         confirmPassword,
         otp,
-        terms
+        terms,
+        role
      })
    
       let token = jwt.sign({email}, process.env.JWT_SECRET, {expiresIn: '1h'})
-   
+
      res.status(200).json({
         success: true,
         message: "user created successfully! Please check your email for the verification code.",
         data: {
          name,
-         email
+         email,
+         role,
+         accessToken
         }
      })
      sendEmail({email, name, otp, token})
@@ -54,9 +57,18 @@ const loginUser = async (req, res, next) => {
       if(!passwordMatch){
          return next(new AppError("email or password is invalid", 401));
       }
+      let {id, name, role} = existingUser
+      let accessToken = jwt.sign(
+         {id, name, role},
+         process.env.JWT_SECRET,
+         {expiresIn: '1d'}
+      )
       res.status(200).json({
          success: true,
          message: 'login successful',
+         data: {
+            accessToken
+         }
       })
    } catch (error) {
       next(error)

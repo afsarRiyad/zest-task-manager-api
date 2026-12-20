@@ -44,7 +44,7 @@ const loginSchema = z.object({
          .email("Please enter a valid email address."),
     password: z.string()
         .min(8, "Password must be at least 8 characters.")
-        .max(64, "Password cannot exceed 64 characters.")
+        .max(64, "Password cannot exceed 64 characters."),
 })
 
 export  {signUpSchema, loginSchema}
