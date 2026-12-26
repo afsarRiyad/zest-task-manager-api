@@ -25,7 +25,6 @@ const createUser = async (req, res, next) =>{
         confirmPassword,
         otp,
         terms,
-        role
      })
    
       let token = jwt.sign({email}, process.env.JWT_SECRET, {expiresIn: '1h'})
@@ -36,8 +35,6 @@ const createUser = async (req, res, next) =>{
         data: {
          name,
          email,
-         role,
-         accessToken
         }
      })
      sendEmail({email, name, otp, token})

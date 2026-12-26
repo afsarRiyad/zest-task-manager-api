@@ -1,7 +1,8 @@
 import jwt from "jsonwebtoken";
 
 const adminMiddleware = (req, res, next) =>{
-       const accessToken = req.headers.authorization?.split(" ")[1]
+ try {
+          const accessToken = req.headers.authorization?.split(" ")[1]
             if (!accessToken) {
                 return res.status(401).json({
                                 success: false,
@@ -17,7 +18,12 @@ const adminMiddleware = (req, res, next) =>{
                 message: "Unauthorized activity!"
                 });
         }
+        req.user = decoded
+ 
          next();
+ } catch (error) {
+    next(error)
+ }
        
 }
 

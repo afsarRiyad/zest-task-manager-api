@@ -1,6 +1,6 @@
 
 import AppError from "../../utils/AppError.js";
-import taskModel from "../models/task.model.js";
+import Task from "../models/task.model.js";
 
 // create task 
 const createTaskController = async (req, res, next)=>{
@@ -9,11 +9,13 @@ const createTaskController = async (req, res, next)=>{
      const imageFile = req.file
      const imagePath = imageFile ? imageFile.path : null;
 
-     const newTask = await taskModel.create({
+     const newTask = await Task.create({
          ...rest,
          image: imagePath,
-         scheduledAt: new Date(`${date}T${time}:00+06:00`)
+         scheduledAt: new Date(`${date}T${time}+06:00`)
       })
+
+      await newTask.populate("owner", "name email");
 
      
       res.status(201).json({
@@ -29,7 +31,7 @@ const createTaskController = async (req, res, next)=>{
 // get all task?
 const getAllTaskController = async (req, res, next)=>{
       try {
-        const tasks = await taskModel.find()
+        const tasks = await Task.find().populate(['owner', 'category'])
         res.status(200).json({
           success:true,
           totalTasks: tasks.length,
@@ -45,7 +47,7 @@ const updateTaskController = async (req, res, next)=>{
     try {
         const {date, time, ...rest} = req.body
         const {id} = req.params
-        const existingTask = await taskModel.findById(id) 
+        const existingTask = await Task.findById(id) 
         const updatedData = {...rest}
 
         if(date || time){
@@ -69,7 +71,7 @@ const updateTaskController = async (req, res, next)=>{
             throw new AppError("Task not found!", 404);
             return;
         }
-        const updateData = await taskModel.findByIdAndUpdate(id, updatedData, {returnDocument: 'after', runValidators: true})
+        const updateData = await Task.findByIdAndUpdate(id, updatedData, {returnDocument: 'after', runValidators: true})
         res.status(201).json({
             success: true,
             message: 'Task updated successfully!',
@@ -84,7 +86,7 @@ const updateTaskController = async (req, res, next)=>{
 // delete task 
 const deleteTaskController = async (req, res, next)=>{
     try {
-        const deletedTask = await taskModel.findByIdAndDelete(req.params.id)
+        const deletedTask = await Task.findByIdAndDelete(req.params.id)
         if(!deletedTask){
             throw new AppError("Task not found", 404)
         }
@@ -98,4 +100,27 @@ const deleteTaskController = async (req, res, next)=>{
     }
 }
 
-export {createTaskController, getAllTaskController, updateTaskController, deleteTaskController} 
+// task filter 
+const searchTaskController = async (req, res, next) => {
+   try {
+     const { search } = req.query;
+     
+    const task = await Task.find({
+        owner: req.user.id,
+        $or: [
+        { task: { $regex: search, $options: "i" } },
+        { category: { $regex: search, $options: "i" } },
+        { note: { $regex: search, $options: "i" } }
+    ]
+    })
+    res.status(200).json({
+        success: true,
+        message: "Task search successful",
+        task
+    })
+   } catch (error) {
+    next(error)
+   }
+}
+
+export {createTaskController, getAllTaskController, updateTaskController, deleteTaskController, searchTaskController} 

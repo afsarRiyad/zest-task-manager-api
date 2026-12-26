@@ -1,6 +1,12 @@
 import mongoose from "mongoose";
+import { required } from "zod/mini";
 
 const taskSchema = new mongoose.Schema({
+    owner:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
+    },
     task:{
         type:String,
         required:true
@@ -10,7 +16,8 @@ const taskSchema = new mongoose.Schema({
         maxlength:600
     },
     category:{
-        type:String,
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Category'
     },
     priority:{
         type:String,
@@ -30,6 +37,6 @@ const taskSchema = new mongoose.Schema({
     }
 }, {timestamps:true})
 
-const taskModel = mongoose.model('Task', taskSchema)
+const Task = mongoose.model('Task', taskSchema)
 
-export default taskModel;
+export default Task;

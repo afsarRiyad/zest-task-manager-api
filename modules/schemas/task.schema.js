@@ -1,6 +1,11 @@
 import z from "zod";
 
+const objectIdSchema = z
+  .string()
+  .regex(/^[0-9a-fA-F]{24}$/, "Invalid ObjectId");
+
 const taskSchema = z.object({
+  owner: objectIdSchema,
   task: z
     .string()
     .min(2, "Task should be at least 2 characters.")
@@ -12,9 +17,7 @@ const taskSchema = z.object({
     .max(600, "Note should not exceed 600 characters.")
     .optional(),
 
-  category: z
-    .string()
-    .optional(),
+  category: objectIdSchema,
 
   priority: z
     .enum(["high", "medium", "low"],
